@@ -6,8 +6,8 @@ Predicting which customers will buy again in the next 30/60/90 days, and testing
 
 ## Project roadmap
 
-1. Data acquisition and audit  *(current)*
-2. Data preparation and reproducible pipeline
+1. Data acquisition and audit  
+2. Data preparation and reproducible pipeline *(current)*
 3. Exploratory analysis
 4. Prediction problem definition (observation/prediction windows, leakage prevention)
 5. Feature engineering
@@ -52,7 +52,7 @@ Alternatively, download the files manually from the competition's *Data* tab.
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install pandas numpy
+pip install -r requirements.txt
 ```
 
 Loading `transactions_train.csv` needs several GB of RAM.
@@ -80,6 +80,30 @@ What it reports:
 7. **Table relationships.** Key uniqueness, orphan IDs (IDs in transactions missing from the other tables), customers who never bought, articles never sold, distribution of transactions per customer and per article, and a join sanity check (row count must not change).
 
 The findings from this audit drive the cleaning decisions in step 2.
+
+### `prepare_data.py`: cleaning and organisation (step 2)
+
+```bash
+python prepare_data.py [RAW_DIR] [OUT_DIR]
+```
+
+Reads the three CSVs and writes cleaned Parquet files (default output: `RAW_DIR/processed`). It:
+
+1. Validates the raw tables (missing values, bad prices, duplicate keys, orphan IDs)
+2. Collapses identical transaction rows into a `quantity` column
+3. Cleans customer fields (flags, labels, implausible ages)
+4. Replaces the 64-character customer hash with an integer `customer_idx`
+5. Sorts transactions by customer and date
+
+Takes several minutes and several GB of RAM on the full data.
+
+## Tests
+
+```bash
+python -m pytest
+```
+
+Tests use small synthetic tables and never need the real data.
 
 ## Repository layout
 

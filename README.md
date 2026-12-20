@@ -81,16 +81,22 @@ What it reports:
 
 The findings from this audit drive the cleaning decisions in step 2.
 
-## Repository layout (planned)
+## Repository layout
 
 ```
 .
-├── data/              # raw data, not tracked by Git
-├── src/               # reusable pipeline code (from step 2)
-├── tests/             # unit tests (from step 2)
-├── hm_inspect.py      # step 1: data audit
+├── hm/                  # reusable pipeline code
+│   ├── __init__.py
+│   └── clean.py         # cleaning, validation, customer encoding
+├── tests/               # unit tests (pytest)
+├── hm_inspect.py        # step 1: data audit
+├── prepare_data.py      # step 2: raw CSVs -> clean Parquet
+├── pytest.ini
+├── requirements.txt
 └── README.md
 ```
+
+The raw data is not stored in the repository (see *Data* above).
 
 ## License and data terms
 
